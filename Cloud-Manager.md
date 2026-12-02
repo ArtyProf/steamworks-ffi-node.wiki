@@ -1007,9 +1007,9 @@ const data = steam.cloud.fileRead('save.dat').data; // Could be null!
 
 ## Related Documentation
 
-- [Achievement Manager](Achievement-Manager.md) - Unlock achievements when cloud saves complete
-- [Stats Manager](Stats-Manager.md) - Store stats alongside cloud saves
-- [Steam API Core](Core-Manager.md) - Core Steam initialization
+- [Achievement Manager](Achievement-Manager) - Unlock achievements when cloud saves complete
+- [Stats Manager](Stats-Manager) - Store stats alongside cloud saves
+- [Steam API Core](Core-Manager) - Core Steam initialization
 
 ---
 

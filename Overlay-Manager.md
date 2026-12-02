@@ -478,7 +478,7 @@ unsubscribe();
 ```
 
 **Notes:**
-- Steam only raises this callback in a process it has injected its overlay renderer into. A plain Node.js console process never receives it. An Electron app does once [`addElectronSteamOverlay()`](Overlay-Integration.md) has attached the overlay.
+- Steam only raises this callback in a process it has injected its overlay renderer into. A plain Node.js console process never receives it. An Electron app does once [`addElectronSteamOverlay()`](Overlay-Integration) has attached the overlay.
 - You can subscribe before `init()`. The handler is kept, and the callback is registered with Steam as soon as `init()` succeeds.
 - A handler that throws, or an `async` handler whose promise rejects, is caught and logged rather than propagated. It runs on Steam's callback dispatcher, so an error must not unwind into it, stop other handlers, or surface as an unhandled rejection.
 - The subscription is removed automatically by `steam.shutdown()`.

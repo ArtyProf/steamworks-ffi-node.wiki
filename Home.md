@@ -46,7 +46,7 @@ This design:
 
 ### Core API
 
-- **[SteamAPICore Documentation](Core-Manager.md)**
+- **[SteamAPICore Documentation](Core-Manager)**
   - Initialization and lifecycle management
   - Steam callbacks and event handling
   - Status checking and diagnostics
@@ -55,7 +55,7 @@ This design:
 
 ### Achievement System
 
-- **[Achievement Manager API](Achievement-Manager.md)**
+- **[Achievement Manager API](Achievement-Manager)**
   - **20 Functions** - 100% Achievement API coverage
   - Core operations (get, unlock, clear, check status)
   - Visual features (icons, progress notifications)
@@ -66,7 +66,7 @@ This design:
 
 ### Statistics System
 
-- **[Stats Manager API](Stats-Manager.md)**
+- **[Stats Manager API](Stats-Manager)**
   - **14 Functions** - 100% Stats API coverage
   - User stats (get/set int/float, average rate tracking)
   - Friend comparisons (compare stats with friends)
@@ -74,7 +74,7 @@ This design:
 
 ### Leaderboard System
 
-- **[Leaderboard Manager API](Leaderboard-Manager.md)**
+- **[Leaderboard Manager API](Leaderboard-Manager)**
   - **7 Functions** - 100% Leaderboard API coverage
   - Leaderboard management (find, create, get info)
   - Score operations (upload with optional details)
@@ -83,7 +83,7 @@ This design:
 
 ### Friends & Social System
 
-- **[Friends Manager API](Friends-Manager.md)**
+- **[Friends Manager API](Friends-Manager)**
   - **22 Functions** - Complete friends and social features
   - Current user info (get persona name, online status)
   - Friends list management (count, iterate, retrieve all)
@@ -95,7 +95,7 @@ This design:
 
 ### Rich Presence System
 
-- **[Rich Presence Manager API](Rich-Presence-Manager.md)**
+- **[Rich Presence Manager API](Rich-Presence-Manager)**
   - **6 Functions** - Complete Rich Presence support
   - Set/clear rich presence key/value pairs
   - Query friend rich presence data
@@ -105,7 +105,7 @@ This design:
 
 ### Overlay System
 
-- **[Overlay Manager API](Overlay-Manager.md)**
+- **[Overlay Manager API](Overlay-Manager)**
   - **8 Functions** - Complete overlay control
   - Open overlay to various dialogs (friends, achievements, etc.)
   - Open overlay to user profiles and stats
@@ -116,7 +116,7 @@ This design:
 
 ### Cloud Storage System
 
-- **[Cloud Manager API](Cloud-Manager.md)**
+- **[Cloud Manager API](Cloud-Manager)**
   - **17 Functions** - Complete Steam Cloud (Remote Storage) support
   - File operations (write, read, delete, check existence)
   - File metadata (size, timestamp, persistence status)
@@ -127,7 +127,7 @@ This design:
 
 ### Workshop System
 
-- **[Workshop Manager API](Workshop-Manager.md)**
+- **[Workshop Manager API](Workshop-Manager)**
   - **38 Functions** - Complete Steam Workshop/UGC support
   - Subscription management (subscribe, unsubscribe, list items)
   - Item state & information (download progress, installation info)
@@ -138,7 +138,7 @@ This design:
 
 ### Input System
 
-- **[Input Manager API](Input-Manager.md)**
+- **[Input Manager API](Input-Manager)**
   - **35+ Functions** - Complete Steam Input (controller) support
   - Controller detection (Xbox, PlayStation, Switch, Steam Controller, Steam Deck)
   - Action sets and layers (menu controls, gameplay controls, etc.)
@@ -149,7 +149,7 @@ This design:
 
 ### Screenshots System
 
-- **[Screenshot Manager API](Screenshot-Manager.md)**
+- **[Screenshot Manager API](Screenshot-Manager)**
   - **9 Functions** - Complete Steam Screenshots support
   - Screenshot capture (programmatic and user-triggered)
   - Add existing images to Steam library (from files or raw RGB data)
@@ -161,7 +161,7 @@ This design:
 
 ### Apps/DLC System
 
-- **[Apps Manager API](Apps-Manager.md)**
+- **[Apps Manager API](Apps-Manager)**
   - **28 Functions** - Complete DLC and app ownership support
   - DLC ownership checks (is DLC owned and installed)
   - Install/uninstall optional DLC
@@ -173,7 +173,7 @@ This design:
 
 ### Matchmaking System
 
-- **[Matchmaking Manager API](Matchmaking-Manager.md)**
+- **[Matchmaking Manager API](Matchmaking-Manager)**
   - **30+ Functions** - Complete lobby matchmaking support
   - Lobby creation (public, private, friends-only, invisible)
   - Lobby searching with filters (string, numerical, near, distance)
@@ -186,7 +186,7 @@ This design:
 
 ### Utils System
 
-- **[Utils Manager API](Utils-Manager.md)**
+- **[Utils Manager API](Utils-Manager)**
   - **25+ Functions** - Complete Steam Utils support
   - System information (battery level, IP country, server time)
   - Device detection (Steam Deck, Big Picture Mode, VR, Steam China)
@@ -198,7 +198,7 @@ This design:
 
 ### Networking Utils System
 
-- **[Networking Utils Manager API](Networking-Utils-Manager.md)**
+- **[Networking Utils Manager API](Networking-Utils-Manager)**
   - **15 Functions** - Complete Steam Networking Utils support
   - Relay network initialization and status monitoring
   - Ping location (share with players for matchmaking)
@@ -208,7 +208,7 @@ This design:
 
 ### Networking Sockets System
 
-- **[Networking Sockets Manager API](Networking-Sockets-Manager.md)**
+- **[Networking Sockets Manager API](Networking-Sockets-Manager)**
   - **34 Functions** - Complete P2P networking support
   - P2P connections (connect to players via Steam ID)
   - Listen sockets (accept incoming connections)
@@ -219,7 +219,7 @@ This design:
 
 ### User Authentication & Security System
 
-- **[User Manager API](User-Manager.md)**
+- **[User Manager API](User-Manager)**
   - **29 Functions** - Complete ISteamUser support
   - Session tickets (P2P and game server authentication)
   - Web API tickets (backend service authentication)
@@ -235,7 +235,7 @@ This design:
 
 ### Steam Overlay Integration (Electron)
 
-- **[Steam Overlay Integration](Overlay-Integration.md)** 🧪 _Experimental_
+- **[Steam Overlay Integration](Overlay-Integration)** 🧪 _Experimental_
   - Native Steam overlay (Shift+Tab) for Electron applications
   - **Platform Support:**
     - ✅ macOS - Metal rendering backend

@@ -578,6 +578,6 @@ networkingUtilsDemo().catch(console.error);
 
 ## See Also
 
-- [Matchmaking Manager](Matchmaking-Manager.md) - Lobby and matchmaking functionality
-- [Steam API Core](Core-Manager.md) - Core initialization and callbacks
-- [Steamworks SDK Setup](SDK-Setup.md) - SDK installation guide
+- [Matchmaking Manager](Matchmaking-Manager) - Lobby and matchmaking functionality
+- [Steam API Core](Core-Manager) - Core initialization and callbacks
+- [Steamworks SDK Setup](SDK-Setup) - SDK installation guide

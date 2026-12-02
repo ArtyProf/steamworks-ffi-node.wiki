@@ -1933,9 +1933,9 @@ If you prefer the manual approach, place a file named `game_actions_<AppID>.vdf`
 
 ## Related Documentation
 
-- [Achievement Manager](Achievement-Manager.md) - Unlock achievements with controller input
-- [Steam API Core](Core-Manager.md) - Core Steam initialization
-- [Overlay Manager](Overlay-Manager.md) - Controller configuration overlay
+- [Achievement Manager](Achievement-Manager) - Unlock achievements with controller input
+- [Steam API Core](Core-Manager) - Core Steam initialization
+- [Overlay Manager](Overlay-Manager) - Controller configuration overlay
 
 ---
 

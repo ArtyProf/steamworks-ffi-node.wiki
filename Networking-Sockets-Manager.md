@@ -1080,6 +1080,6 @@ npm run test:sockets:join:js -- 76561198012345678
 
 ## Related Documentation
 
-- [Networking Utils Manager](Networking-Utils-Manager.md) - Relay network status and ping estimation
-- [Matchmaking Manager](Matchmaking-Manager.md) - Steam lobbies for player discovery
-- [Friends Manager](Friends-Manager.md) - Friend list for invites
+- [Networking Utils Manager](Networking-Utils-Manager) - Relay network status and ping estimation
+- [Matchmaking Manager](Matchmaking-Manager) - Steam lobbies for player discovery
+- [Friends Manager](Friends-Manager) - Friend list for invites

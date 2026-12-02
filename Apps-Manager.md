@@ -927,5 +927,5 @@ steam.shutdown();
 
 - [Steam Apps Documentation](https://partner.steamgames.com/doc/api/ISteamApps)
 - [DLC Best Practices](https://partner.steamgames.com/doc/store/application/dlc)
-- [Workshop Manager](Workshop-Manager.md)
-- [Cloud Manager](Cloud-Manager.md)
+- [Workshop Manager](Workshop-Manager)
+- [Cloud Manager](Cloud-Manager)

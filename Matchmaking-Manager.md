@@ -1421,7 +1421,7 @@ npx tsx tests/ts/test-matchmaking-join.ts <lobbyId>
 
 ## Related Documentation
 
-- [Friends Manager](Friends-Manager.md) - For inviting friends
-- [Overlay Manager](Overlay-Manager.md) - For invite dialogs
-- [Networking Sockets Manager](Networking-Sockets-Manager.md) - For P2P connections after matchmaking
-- [Networking Utils Manager](Networking-Utils-Manager.md) - For ping estimation
+- [Friends Manager](Friends-Manager) - For inviting friends
+- [Overlay Manager](Overlay-Manager) - For invite dialogs
+- [Networking Sockets Manager](Networking-Sockets-Manager) - For P2P connections after matchmaking
+- [Networking Utils Manager](Networking-Utils-Manager) - For ping estimation

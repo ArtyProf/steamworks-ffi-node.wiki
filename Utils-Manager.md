@@ -1152,9 +1152,9 @@ npm run test:utils:js
 
 ## Related Documentation
 
-- [Friends Manager](Friends-Manager.md) - Get avatar handles for image loading
-- [Overlay Manager](Overlay-Manager.md) - Overlay-related functions
-- [Steam API Core](Core-Manager.md) - Core Steam initialization
+- [Friends Manager](Friends-Manager) - Get avatar handles for image loading
+- [Overlay Manager](Overlay-Manager) - Overlay-related functions
+- [Steam API Core](Core-Manager) - Core Steam initialization
 
 ---
 
