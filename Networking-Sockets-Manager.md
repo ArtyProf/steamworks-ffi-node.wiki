@@ -1,3 +1,5 @@
+> ⚠️ **Auto-generated from [`docs/NETWORKING_SOCKETS_MANAGER.md`](https://github.com/ArtyProf/steamworks-ffi-node/blob/main/docs/NETWORKING_SOCKETS_MANAGER.md) in the main repo.** Edit the source file there, not here — changes made directly on the wiki are overwritten on the next sync.
+
 # Networking Sockets Manager API Documentation
 
 Complete reference for Steam Networking Sockets functionality in Steamworks FFI.
@@ -1078,6 +1080,6 @@ npm run test:sockets:join:js -- 76561198012345678
 
 ## Related Documentation
 
-- [Networking Utils Manager](./NETWORKING_UTILS_MANAGER.md) - Relay network status and ping estimation
-- [Matchmaking Manager](./MATCHMAKING_MANAGER.md) - Steam lobbies for player discovery
-- [Friends Manager](./FRIENDS_MANAGER.md) - Friend list for invites
+- [Networking Utils Manager](Networking-Utils-Manager.md) - Relay network status and ping estimation
+- [Matchmaking Manager](Matchmaking-Manager.md) - Steam lobbies for player discovery
+- [Friends Manager](Friends-Manager.md) - Friend list for invites

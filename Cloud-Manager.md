@@ -1,3 +1,5 @@
+> ⚠️ **Auto-generated from [`docs/CLOUD_MANAGER.md`](https://github.com/ArtyProf/steamworks-ffi-node/blob/main/docs/CLOUD_MANAGER.md) in the main repo.** Edit the source file there, not here — changes made directly on the wiki are overwritten on the next sync.
+
 # Cloud Manager API Documentation
 
 Complete reference for Steam Cloud (Remote Storage) functionality in Steamworks FFI.
@@ -1005,9 +1007,9 @@ const data = steam.cloud.fileRead('save.dat').data; // Could be null!
 
 ## Related Documentation
 
-- [Achievement Manager](./ACHIEVEMENT_MANAGER.md) - Unlock achievements when cloud saves complete
-- [Stats Manager](./STATS_MANAGER.md) - Store stats alongside cloud saves
-- [Steam API Core](./STEAM_API_CORE.md) - Core Steam initialization
+- [Achievement Manager](Achievement-Manager.md) - Unlock achievements when cloud saves complete
+- [Stats Manager](Stats-Manager.md) - Store stats alongside cloud saves
+- [Steam API Core](Core-Manager.md) - Core Steam initialization
 
 ---
 

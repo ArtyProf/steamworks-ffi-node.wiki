@@ -1,3 +1,5 @@
+> ⚠️ **Auto-generated from [`docs/OVERLAY_MANAGER.md`](https://github.com/ArtyProf/steamworks-ffi-node/blob/main/docs/OVERLAY_MANAGER.md) in the main repo.** Edit the source file there, not here — changes made directly on the wiki are overwritten on the next sync.
+
 # Overlay Manager API Documentation
 
 Complete reference for Steam Overlay functionality in Steamworks FFI.
@@ -12,6 +14,7 @@ The overlay appears on top of your game window and provides access to friends li
 
 | Function | Description |
 |----------|-------------|
+| [`isOverlayEnabled()`](#isoverlayenabled) | Check if Steam overlay is enabled |
 | [`activateGameOverlay()`](#activategameoverlaydialog) | Open overlay to a specific dialog |
 | [`activateGameOverlayToUser()`](#activategameoverlaytouserdialog-steamid) | Open overlay to user's profile/stats/etc |
 | [`activateGameOverlayToWebPage()`](#activategameoverlaytowebpageurl-mode) | Open overlay web browser to URL |
@@ -19,6 +22,7 @@ The overlay appears on top of your game window and provides access to friends li
 | [`activateGameOverlayInviteDialog()`](#activategameoverlayinvitedialogsteamidlobby) | Open lobby invite dialog |
 | [`activateGameOverlayRemotePlayTogetherInviteDialog()`](#activategameoverlayremoteplaytogetherinvitedialogsteamidlobby) | Open Remote Play Together invite |
 | [`activateGameOverlayInviteDialogConnectString()`](#activategameoverlayinvitedialogconnectstringconnectstring) | Open invite dialog with connect string |
+| [`onGameOverlayActivated()`](#ongameoverlayactivatedhandler) | Subscribe to the overlay opening and closing |
 
 ---
 
@@ -31,6 +35,81 @@ The Steam overlay works when:
 - ✅ Steam API is initialized
 
 Users can disable the overlay in Steam settings. Provide alternative UI for critical features if overlay is unavailable.
+
+---
+
+## Checking Overlay Availability
+
+### `isOverlayEnabled()`
+
+Checks if the Steam overlay is enabled for the current user.
+
+**Steamworks SDK Functions:**
+- `SteamAPI_ISteamUtils_IsOverlayEnabled()` - Check overlay status
+
+**Returns:**
+- `boolean` - `true` if overlay is enabled, `false` otherwise
+
+**Description:**
+
+Returns whether the Steam overlay is enabled and available. The overlay can be disabled by:
+- User preference in Steam settings
+- Running without Steam client
+- Certain graphics configurations
+- Running in headless mode
+
+This is useful to check before using overlay features, allowing you to provide alternative UI when the overlay is unavailable.
+
+**Example:**
+```typescript
+import SteamworksSDK from 'steamworks-ffi-node';
+
+const steam = SteamworksSDK.getInstance();
+steam.init({ appId: 480 });
+
+// Check if overlay is available
+const overlayEnabled = steam.utils.isOverlayEnabled();
+
+if (overlayEnabled) {
+  console.log('✅ Steam overlay is enabled');
+  
+  // Safe to use overlay features
+  steam.overlay.activateGameOverlay('Friends');
+} else {
+  console.log('❌ Steam overlay is not available');
+  
+  // Provide alternative UI
+  showInGameFriendsList();
+}
+```
+
+**Use Cases:**
+- Check before opening overlay dialogs
+- Show/hide overlay-related UI buttons
+- Provide alternative functionality when overlay is disabled
+- Display warnings about missing overlay features
+- Adapt UI based on overlay availability
+
+**Best Practice:**
+```typescript
+// ✅ Good - Check before using overlay
+function openFriendsList() {
+  if (steam.utils.isOverlayEnabled()) {
+    steam.overlay.activateGameOverlay('Friends');
+  } else {
+    // Show custom friends list UI
+    showCustomFriendsList();
+    
+    // Optional: Show message
+    showNotification('Steam overlay is disabled. Enable it in Steam settings for full features.');
+  }
+}
+
+// ❌ Bad - No check, will fail silently if overlay disabled
+function openFriendsList() {
+  steam.overlay.activateGameOverlay('Friends'); // May not work
+}
+```
 
 ---
 
@@ -353,6 +432,56 @@ steam.overlay.activateGameOverlayInviteDialogConnectString(`+join_match ${matchT
 - Session-based matchmaking
 - Private matches
 - Custom join logic
+
+---
+
+## Overlay Activation Events
+
+### `onGameOverlayActivated(handler)`
+
+Subscribes to the Steam overlay opening and closing. It fires with `active: true` when the overlay opens and `active: false` when it closes, whether the player pressed the overlay hotkey or the game opened it with one of the `activateGameOverlay*()` calls. Use it to pause the game and mute audio while the player is in the overlay.
+
+**Steamworks SDK Callback:**
+- `GameOverlayActivated_t` (`k_iSteamFriendsCallbacks + 31`)
+
+**Parameters:**
+- `handler: (event: GameOverlayActivatedEvent) => void`
+
+**Returns:** `() => void` — call to unsubscribe
+
+**`GameOverlayActivatedEvent`:**
+```typescript
+interface GameOverlayActivatedEvent {
+  active: boolean;        // true if the overlay just opened, false if it just closed
+  userInitiated: boolean; // true if the player opened/closed it; false if the game did
+  appId: number;          // should always be the current game
+}
+```
+
+**Example:**
+```typescript
+const unsubscribe = steam.overlay.onGameOverlayActivated((event) => {
+  if (event.active) {
+    game.pause();
+    audio.mute();
+  } else {
+    audio.unmute();
+    game.resume();
+  }
+});
+
+// Callbacks only arrive while the queue is being drained:
+setInterval(() => steam.runCallbacks(), 50);
+
+// Later, to stop receiving events:
+unsubscribe();
+```
+
+**Notes:**
+- Steam only raises this callback in a process it has injected its overlay renderer into. A plain Node.js console process never receives it. An Electron app does once [`addElectronSteamOverlay()`](Overlay-Integration.md) has attached the overlay.
+- You can subscribe before `init()`. The handler is kept, and the callback is registered with Steam as soon as `init()` succeeds.
+- A handler that throws, or an `async` handler whose promise rejects, is caught and logged rather than propagated. It runs on Steam's callback dispatcher, so an error must not unwind into it, stop other handlers, or surface as an unhandled rejection.
+- The subscription is removed automatically by `steam.shutdown()`.
 
 ---
 

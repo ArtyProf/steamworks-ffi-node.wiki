@@ -1,3 +1,5 @@
+> ⚠️ **Auto-generated from [`docs/MATCHMAKING_MANAGER.md`](https://github.com/ArtyProf/steamworks-ffi-node/blob/main/docs/MATCHMAKING_MANAGER.md) in the main repo.** Edit the source file there, not here — changes made directly on the wiki are overwritten on the next sync.
+
 # Matchmaking Manager API Documentation
 
 Complete reference for Steam Matchmaking (Lobby) functionality in Steamworks FFI.
@@ -18,7 +20,7 @@ This manager is useful for:
 | Category | Functions | Description |
 |----------|-----------|-------------|
 | [Lobby Creation](#lobby-creation) | 1 | Create new lobbies |
-| [Lobby Joining](#lobby-joining) | 3 | Join, leave, invite |
+| [Lobby Joining](#lobby-joining) | 5 | Join, leave, invite, accept invite |
 | [Lobby Searching](#lobby-searching) | 8 | Search with filters |
 | [Lobby Data](#lobby-data) | 5 | Get/set metadata |
 | [Lobby Members](#lobby-members) | 8 | Member management |
@@ -26,7 +28,7 @@ This manager is useful for:
 | [Lobby Management](#lobby-management) | 2 | Type and joinability |
 | [Game Server](#game-server) | 2 | Server association |
 
-**Total: 36 Functions**
+**Total: 38 Functions**
 
 ---
 
@@ -212,6 +214,59 @@ if (invited) {
   console.log('✅ Invite sent!');
 }
 ```
+
+---
+
+### Handling an accepted invite
+
+`inviteUserToLobby()` only covers the *sender's* side. When the invited friend accepts, there are **two separate cases** to handle, depending on whether their game was already running:
+
+| Case | What happens | How to handle it |
+|---|---|---|
+| Game already running | Steam fires `GameLobbyJoinRequested_t` | `onGameLobbyJoinRequested(handler)` |
+| Game not running | Steam launches it with `+connect_lobby <id>` on the command line — the callback **never fires** for this case | `getConnectLobbyIdFromCommandLine()` at startup |
+
+Both should be wired up so either path ends up joining the same lobby:
+
+```typescript
+// At startup, right after steam.init():
+const lobbyId = steam.matchmaking.getConnectLobbyIdFromCommandLine();
+if (lobbyId) {
+  await steam.matchmaking.joinLobby(lobbyId);
+}
+
+// While the game is running, listen for further invite acceptances:
+const unsubscribe = steam.matchmaking.onGameLobbyJoinRequested(async (event) => {
+  console.log(`Joining lobby ${event.lobbyId} via invite from ${event.friendSteamId}`);
+  await steam.matchmaking.joinLobby(event.lobbyId);
+});
+```
+
+#### `onGameLobbyJoinRequested(handler)`
+
+Subscribes to lobby join requests while the game is already running.
+
+**Steamworks SDK Callback:**
+- `GameLobbyJoinRequested_t` (`k_iSteamFriendsCallbacks + 33`)
+
+**Parameters:**
+- `handler: (event: GameLobbyJoinRequestedEvent) => void`
+
+**Returns:** `() => void` — call to unsubscribe
+
+**`GameLobbyJoinRequestedEvent`:**
+```typescript
+interface GameLobbyJoinRequestedEvent {
+  lobbyId: string;       // Steam ID of the lobby to join
+  friendSteamId: string; // Steam ID of the friend whose lobby/game this is
+}
+```
+
+#### `getConnectLobbyIdFromCommandLine()`
+
+Checks the game's own launch command line for a `+connect_lobby <id>` parameter, which Steam appends automatically when launching the game in response to an accepted invite.
+
+**Returns:** `string | null` — the lobby ID, or `null` if not present
 
 ---
 
@@ -1257,6 +1312,56 @@ process.on('SIGINT', () => {
 });
 ```
 
+### Accepting Invites (add this to Host or Client)
+
+Neither example above reacts to a friend inviting this player to a lobby — that's a separate flow from browsing/joining public lobbies, and it needs to work whether *this* process is the host, the client, or hasn't joined anything yet. Add this once near `steam.init()`, regardless of which role the process ends up playing:
+
+```typescript
+import SteamworksSDK from 'steamworks-ffi-node';
+
+const steam = SteamworksSDK.getInstance();
+steam.init({ appId: 480 });
+
+async function joinLobbyAndCatchUp(lobbyId: string) {
+  const result = await steam.matchmaking.joinLobby(lobbyId);
+  if (!result.success) {
+    console.log(`❌ Failed to join invited lobby: ${result.error}`);
+    return;
+  }
+
+  console.log(`✅ Joined lobby via invite: ${lobbyId}`);
+  steam.matchmaking.startChatPolling(lobbyId);
+  steam.matchmaking.onChatMessage((event) => {
+    if (event.message) {
+      const name = steam.friends.getFriendPersonaName(event.senderId);
+      console.log(`[${name}]: ${event.message}`);
+    }
+  });
+  steam.matchmaking.setLobbyMemberData(lobbyId, 'ready', 'true');
+}
+
+// Case 1: the game was ALREADY RUNNING when the invite was accepted.
+// Steam fires this callback directly into the running process.
+steam.matchmaking.onGameLobbyJoinRequested(async (event) => {
+  console.log(`📨 Invite accepted by friend ${event.friendSteamId} -> lobby ${event.lobbyId}`);
+  await joinLobbyAndCatchUp(event.lobbyId);
+});
+
+// Case 2: the game was NOT running -- Steam launched it with
+// `+connect_lobby <id>` on the command line instead, and the callback
+// above never fires for this launch. Check for it once at startup.
+const launchLobbyId = steam.matchmaking.getConnectLobbyIdFromCommandLine();
+if (launchLobbyId) {
+  console.log(`🚀 Launched via invite -> lobby ${launchLobbyId}`);
+  joinLobbyAndCatchUp(launchLobbyId);
+}
+
+// Both cases route through the same joinLobbyAndCatchUp(), so the rest of
+// your game loop (steam.runCallbacks(), steam.matchmaking.pollChatMessages(),
+// etc. -- see the Host/Client examples above) doesn't need to know which
+// path brought the player into the lobby.
+```
+
 ---
 
 ## Testing
@@ -1283,7 +1388,7 @@ npm run test:matchmaking:join:js
 
 **Direct join with lobby ID:**
 ```bash
-npx ts-node tests/ts/test-matchmaking-join.ts <lobbyId>
+npx tsx tests/ts/test-matchmaking-join.ts <lobbyId>
 ```
 
 ---
@@ -1316,7 +1421,7 @@ npx ts-node tests/ts/test-matchmaking-join.ts <lobbyId>
 
 ## Related Documentation
 
-- [Friends Manager](./FRIENDS_MANAGER.md) - For inviting friends
-- [Overlay Manager](./OVERLAY_MANAGER.md) - For invite dialogs
-- [Networking Sockets Manager](./NETWORKING_SOCKETS_MANAGER.md) - For P2P connections after matchmaking
-- [Networking Utils Manager](./NETWORKING_UTILS_MANAGER.md) - For ping estimation
+- [Friends Manager](Friends-Manager.md) - For inviting friends
+- [Overlay Manager](Overlay-Manager.md) - For invite dialogs
+- [Networking Sockets Manager](Networking-Sockets-Manager.md) - For P2P connections after matchmaking
+- [Networking Utils Manager](Networking-Utils-Manager.md) - For ping estimation

@@ -1,3 +1,5 @@
+> ⚠️ **Auto-generated from [`docs/UTILS_MANAGER.md`](https://github.com/ArtyProf/steamworks-ffi-node/blob/main/docs/UTILS_MANAGER.md) in the main repo.** Edit the source file there, not here — changes made directly on the wiki are overwritten on the next sync.
+
 # Utils Manager API Documentation
 
 Complete reference for all Steam Utils functionality in Steamworks FFI.
@@ -1150,9 +1152,9 @@ npm run test:utils:js
 
 ## Related Documentation
 
-- [Friends Manager](./FRIENDS_MANAGER.md) - Get avatar handles for image loading
-- [Overlay Manager](./OVERLAY_MANAGER.md) - Overlay-related functions
-- [Steam API Core](./STEAM_API_CORE.md) - Core Steam initialization
+- [Friends Manager](Friends-Manager.md) - Get avatar handles for image loading
+- [Overlay Manager](Overlay-Manager.md) - Overlay-related functions
+- [Steam API Core](Core-Manager.md) - Core Steam initialization
 
 ---
 

@@ -1,3 +1,5 @@
+> ⚠️ **Auto-generated from [`docs/WORKSHOP_MANAGER.md`](https://github.com/ArtyProf/steamworks-ffi-node/blob/main/docs/WORKSHOP_MANAGER.md) in the main repo.** Edit the source file there, not here — changes made directly on the wiki are overwritten on the next sync.
+
 # Workshop Manager API Documentation
 
 Complete reference for all Workshop/UGC (User Generated Content) functionality in Steamworks FFI.

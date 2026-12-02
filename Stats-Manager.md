@@ -1,3 +1,5 @@
+> ⚠️ **Auto-generated from [`docs/STATS_MANAGER.md`](https://github.com/ArtyProf/steamworks-ffi-node/blob/main/docs/STATS_MANAGER.md) in the main repo.** Edit the source file there, not here — changes made directly on the wiki are overwritten on the next sync.
+
 # Stats Manager API Documentation
 
 Complete reference for all statistics-related functionality in Steamworks FFI.

@@ -1,3 +1,5 @@
+> ⚠️ **Auto-generated from [`docs/SCREENSHOT_MANAGER.md`](https://github.com/ArtyProf/steamworks-ffi-node/blob/main/docs/SCREENSHOT_MANAGER.md) in the main repo.** Edit the source file there, not here — changes made directly on the wiki are overwritten on the next sync.
+
 # Screenshot Manager API Documentation
 
 Complete reference for all Steam Screenshots functionality in Steamworks FFI.

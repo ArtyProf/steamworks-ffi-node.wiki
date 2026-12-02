@@ -1,3 +1,5 @@
+> ⚠️ **Auto-generated from [`docs/APPS_MANAGER.md`](https://github.com/ArtyProf/steamworks-ffi-node/blob/main/docs/APPS_MANAGER.md) in the main repo.** Edit the source file there, not here — changes made directly on the wiki are overwritten on the next sync.
+
 # Apps Manager API Documentation
 
 Complete reference for Steam Apps/DLC functionality in Steamworks FFI.
@@ -673,7 +675,8 @@ interface BetaInfo {
   name: string;
   description: string;
   buildId: number;
-  flags: number;  // EBetaBranchFlags
+  flags: number;        // EBetaBranchFlags
+  lastUpdated: number;  // Unix timestamp of last build update (SDK 1.64+)
 }
 ```
 
@@ -683,6 +686,7 @@ const beta = steam.apps.getBetaInfo(0);
 if (beta) {
   console.log(`${beta.name}: ${beta.description}`);
   console.log(`Build: ${beta.buildId}`);
+  console.log(`Last updated: ${new Date(beta.lastUpdated * 1000).toLocaleString()}`);
 }
 ```
 
@@ -703,6 +707,7 @@ Gets all beta branch information.
 const betas = steam.apps.getAllBetas();
 betas.forEach(beta => {
   console.log(`${beta.name}: ${beta.description}`);
+  console.log(`Build: ${beta.buildId}, Last updated: ${new Date(beta.lastUpdated * 1000).toLocaleString()}`);
 });
 ```
 
@@ -922,5 +927,5 @@ steam.shutdown();
 
 - [Steam Apps Documentation](https://partner.steamgames.com/doc/api/ISteamApps)
 - [DLC Best Practices](https://partner.steamgames.com/doc/store/application/dlc)
-- [Workshop Manager](./WORKSHOP_MANAGER.md)
-- [Cloud Manager](./CLOUD_MANAGER.md)
+- [Workshop Manager](Workshop-Manager.md)
+- [Cloud Manager](Cloud-Manager.md)

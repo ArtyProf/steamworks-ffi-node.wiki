@@ -1,3 +1,5 @@
+> ⚠️ **Auto-generated from [`docs/INPUT_MANAGER.md`](https://github.com/ArtyProf/steamworks-ffi-node/blob/main/docs/INPUT_MANAGER.md) in the main repo.** Edit the source file there, not here — changes made directly on the wiki are overwritten on the next sync.
+
 # Steam Input Manager API Documentation
 
 Complete reference for all Steam Input functionality in Steamworks FFI.
@@ -1931,9 +1933,9 @@ If you prefer the manual approach, place a file named `game_actions_<AppID>.vdf`
 
 ## Related Documentation
 
-- [Achievement Manager](./ACHIEVEMENT_MANAGER.md) - Unlock achievements with controller input
-- [Steam API Core](./STEAM_API_CORE.md) - Core Steam initialization
-- [Overlay Manager](./OVERLAY_MANAGER.md) - Controller configuration overlay
+- [Achievement Manager](Achievement-Manager.md) - Unlock achievements with controller input
+- [Steam API Core](Core-Manager.md) - Core Steam initialization
+- [Overlay Manager](Overlay-Manager.md) - Controller configuration overlay
 
 ---
 

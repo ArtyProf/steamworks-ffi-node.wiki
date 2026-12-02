@@ -1,3 +1,5 @@
+> ⚠️ **Auto-generated from [`docs/NETWORKING_UTILS_MANAGER.md`](https://github.com/ArtyProf/steamworks-ffi-node/blob/main/docs/NETWORKING_UTILS_MANAGER.md) in the main repo.** Edit the source file there, not here — changes made directly on the wiki are overwritten on the next sync.
+
 # Networking Utils Manager API Documentation
 
 Complete reference for Steam Networking Utils functionality in Steamworks FFI.
@@ -576,6 +578,6 @@ networkingUtilsDemo().catch(console.error);
 
 ## See Also
 
-- [Matchmaking Manager](./MATCHMAKING_MANAGER.md) - Lobby and matchmaking functionality
-- [Steam API Core](./STEAM_API_CORE.md) - Core initialization and callbacks
-- [Steamworks SDK Setup](./STEAMWORKS_SDK_SETUP.md) - SDK installation guide
+- [Matchmaking Manager](Matchmaking-Manager.md) - Lobby and matchmaking functionality
+- [Steam API Core](Core-Manager.md) - Core initialization and callbacks
+- [Steamworks SDK Setup](SDK-Setup.md) - SDK installation guide

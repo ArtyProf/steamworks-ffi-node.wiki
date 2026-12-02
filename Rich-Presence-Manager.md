@@ -1,3 +1,5 @@
+> ⚠️ **Auto-generated from [`docs/RICH_PRESENCE_MANAGER.md`](https://github.com/ArtyProf/steamworks-ffi-node/blob/main/docs/RICH_PRESENCE_MANAGER.md) in the main repo.** Edit the source file there, not here — changes made directly on the wiki are overwritten on the next sync.
+
 # Rich Presence Manager API Documentation
 
 Complete reference for Steam Rich Presence functionality in Steamworks FFI.
